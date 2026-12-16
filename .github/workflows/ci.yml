@@ -537,6 +537,20 @@ jobs:
           python3 -m pip install ".[dev]" --verbose
           python3 -m unittest discover --failfast --verbose
 
+  linux-riscv64:
+    runs-on: ubuntu-24.04-riscv
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Build and run tests
+        env:
+          AWS_TEST_LOCALHOST: '1'
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install ".[dev]" --verbose
+          .venv/bin/python -m unittest discover --failfast --verbose
+
   package-source:
     runs-on: ubuntu-24.04 # latest
     permissions:
